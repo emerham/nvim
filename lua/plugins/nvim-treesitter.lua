@@ -47,6 +47,7 @@ return {
                     --vim.bo[ev.buf].smartindent = false
                     --vim.bo[ev.buf].cindent = false
                     --vim.bo[ev.buf].indentexpr = "v:lua.vim.treesitter.indentexpr()"
+                    vim.bo[ev.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
                 else
                     vim.notify("TS failed for " .. lang .. ": " .. err, vim.log.levels.WARN)
                 end

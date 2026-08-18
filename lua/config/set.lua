@@ -25,6 +25,8 @@ vim.opt.listchars = {
 }
 vim.opt.wildmenu = true
 vim.opt.wildmode = 'longest,full'
+-- Update Auto Completion option
+vim.opt.completeopt = { "menuone", "noselect", "popup" }
 -- Wrap lines?
 vim.opt.wrap = false
 -- Don't keep showing the search after search

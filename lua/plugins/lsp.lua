@@ -1,3 +1,4 @@
+local utils = require("config.utils")
 return {
     {
         "mason-org/mason-lspconfig.nvim",
@@ -35,10 +36,12 @@ return {
             vim.lsp.config("*", {
                 -- on_attach = function(client, bufnr) ... end,
             })
+            vim.lsp.inlay_hint.enable(true)
             vim.lsp.config("intelephense", {
                 cmd = { "intelephense", "--stdio" },
                 filetypes = { "php" },
-                root_markers = { ".git", ".env", {"composer.lock", "composer.json"} },
+                init_options = { licenceKey = utils.get_intelephense_license_key() },
+                root_markers = { ".git", {"composer.lock", "composer.json"} },
                 settings = {
                     intelephense = {
                         files = { maxSize = 5000000 },
@@ -61,6 +64,13 @@ return {
                 settings = {
                     ["rust-analyzer"] = {
                         checkOnSave = { command = "clippy" }
+                    }
+                }
+            })
+            vim.lsp.config("texlab", {
+                settings = {
+                    texlab = {
+                        latexFormatter = "tex-fmt"
                     }
                 }
             })
