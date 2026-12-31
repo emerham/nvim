@@ -63,14 +63,17 @@ return {
             vim.lsp.config("rust_analyzer", {
                 settings = {
                     ["rust-analyzer"] = {
-                        checkOnSave = { command = "clippy" }
+                        check = { command = "clippy" }
                     }
                 }
             })
             vim.lsp.config("texlab", {
                 settings = {
                     texlab = {
-                        latexFormatter = "tex-fmt"
+                        latexFormatter = "latexindent",
+                        latexindent = {
+                            modifyLineBreaks = true
+                        }
                     }
                 }
             })
