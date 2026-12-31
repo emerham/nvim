@@ -15,11 +15,12 @@ autocmd('LspAttach', {
             end },
         })
 
-        vim.keymap.set("n", "gd", fzf.lsp_definitions, opts)
-        vim.keymap.set("n", "gi", fzf.lsp_implementations, opts)
-        vim.keymap.set("n", "gr", fzf.lsp_references, opts)
-        vim.keymap.set("n", "gt", fzf.lsp_typedefs, opts)
-        vim.keymap.set("n", "rn", vim.lsp.buf.rename, opts)
+        vim.keymap.set("n", "grd", fzf.lsp_definitions, opts)
+        vim.keymap.set("n", "gri", fzf.lsp_implementations, opts)
+        vim.keymap.set("n", "grD", fzf.lsp_declarations, opts)
+        vim.keymap.set("n", "grr", fzf.lsp_references, opts)
+        vim.keymap.set("n", "grt", fzf.lsp_typedefs, opts)
+        vim.keymap.set("n", "<leader>rn", vim.lsp.buf.rename, opts)
         vim.keymap.set('n', 'K', function ()
             vim.lsp.buf.hover { max_height = 25, max_width = 100 }
         end, opts)
